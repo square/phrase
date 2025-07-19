@@ -30,9 +30,6 @@ checkstyle {
   configFile = file("checkstyle.xml")
   isIgnoreFailures = true
   isShowViolations = false
-  configProperties = mapOf(
-    "checkstyle.suppressions.file" to file("checkstyle-suppressions.xml")
-  )
 }
 
 tasks.register<Checkstyle>("checkstyle") {

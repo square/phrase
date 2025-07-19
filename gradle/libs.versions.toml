@@ -7,12 +7,10 @@ robolectric = "4.15.1"
 vanniktech = "0.34.0"
 
 [libraries]
-android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "androidGradlePlugin" }
 androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "androidxAnnotation" }
 junit = { module = "junit:junit", version.ref = "junit" }
 fest-assert = { module = "org.easytesting:fest-assert-core", version.ref = "festAssert" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
-vanniktech-publish-plugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "vanniktech" }
 
 [plugins]
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }

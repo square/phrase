@@ -215,7 +215,7 @@ public final class Phrase {
     return formatted;
   }
 
-  /** "Formats and sets as text in textView." */
+  /** Formats and sets as text in textView. */
   public void into(TextView textView) {
     if (textView == null) {
       throw new IllegalArgumentException("TextView must not be null.");
