@@ -1,6 +1,18 @@
 Change Log
 ==========
 
+## Version 1.3.0
+
+_2025-07-20_
+
+ * **Breaking Change**: Migrate to Sonatype Central Portal for Maven publishing.
+ * Modernize Gradle build system with Kotlin DSL and version catalogs.
+ * Update to Android Gradle Plugin 8.7.3 and Gradle 8.10.
+ * Update all dependencies to latest versions.
+ * Add GitHub Actions workflows for automated CI/CD and Maven Central publishing.
+ * Simplify build configuration using gradle.properties for Maven Central settings.
+ * In-development snapshots are now published to the Central Portal Snapshots repository at https://central.sonatype.com/repository/maven-snapshots/.
+
 ## Version 1.2.0
 
 _2022-04-06_

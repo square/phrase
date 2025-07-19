@@ -1,0 +1,17 @@
+[versions]
+androidGradlePlugin = "8.7.3"
+androidxAnnotation = "1.9.1"
+junit = "4.13.2"
+festAssert = "2.0M10"
+robolectric = "4.15.1"
+vanniktech = "0.34.0"
+
+[libraries]
+androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "androidxAnnotation" }
+junit = { module = "junit:junit", version.ref = "junit" }
+fest-assert = { module = "org.easytesting:fest-assert-core", version.ref = "festAssert" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+
+[plugins]
+android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
+vanniktech-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktech" }

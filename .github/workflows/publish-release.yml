@@ -1,0 +1,43 @@
+name: Publish Release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    if: github.repository == 'square/phrase'
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gradle/wrapper-validation-action@v2
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: 11
+          distribution: 'zulu'
+          cache: gradle
+
+      - name: Ensure this isn't a -SNAPSHOT version
+        run: |
+          VERSION=$(./gradlew -q printVersion)
+          if [[ $VERSION == *"-SNAPSHOT" ]]; then
+            echo "Cannot publish a SNAPSHOT version ($VERSION) as a release"
+            exit 1
+          fi
+
+      - name: Assemble
+        run: ./gradlew assemble
+
+      - name: Check
+        run: ./gradlew check
+
+      - name: Publish Release
+        run: ./gradlew publishToMavenCentral
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.SONATYPE_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.SONATYPE_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_SECRET_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.GPG_SECRET_PASSPHRASE }}
